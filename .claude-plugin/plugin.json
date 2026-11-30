@@ -1,0 +1,10 @@
+{
+  "name": "cpp-kit",
+  "version": "0.1.0",
+  "description": "The C++ toolkit for Claude Code: compile gate, sanitizers, crash triage, CMake doctor, modernizer, compiler-error decoder and Qt support. Works with CMake, qmake, MSVC, Meson and Make.",
+  "author": { "name": "Chokricheikh" },
+  "homepage": "https://github.com/Chokricheikh/cpp-kit",
+  "repository": "https://github.com/Chokricheikh/cpp-kit",
+  "license": "MIT",
+  "keywords": ["claude-code", "cpp", "c++", "cmake", "qt", "msvc", "sanitizers", "clang-tidy", "clang-format"]
+}

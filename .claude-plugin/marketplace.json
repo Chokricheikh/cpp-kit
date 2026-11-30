@@ -1,0 +1,11 @@
+{
+  "name": "cpp-kit",
+  "owner": { "name": "Chokricheikh" },
+  "plugins": [
+    {
+      "name": "cpp-kit",
+      "source": "./",
+      "description": "The C++ toolkit for Claude Code: compile gate, sanitizers, crash triage, CMake doctor, modernizer and Qt support."
+    }
+  ]
+}
