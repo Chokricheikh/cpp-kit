@@ -125,6 +125,7 @@ You can also run the script yourself: `bash scripts/cppkit.sh detect | build | t
 ## Also see
 
 - [done-gate](https://github.com/Chokricheikh/done-gate): the same "prove it's done" gate for JS/TS, Python, Rust, Go, PHP, Ruby, Flutter, Java and .NET.
+- [perf-gate](https://github.com/Chokricheikh/perf-gate): blocks Claude when it makes your code slower, by benchmarking against the last commit (Google Benchmark, criterion, Go, pytest-benchmark, BenchmarkDotNet, vitest).
 
 ## Contributing
 
