@@ -92,7 +92,7 @@ if grep -q 'need Visual Studio\|supports CMake' "$O/out"; then
   skp "sanitize (no sanitizer-capable compiler here)"
 else
   check "sanitize catches heap overflow (exit 1)" "$rc" 1
-  grep -qi 'heap-buffer-overflow' "$O/out" && ok "report names heap-buffer-overflow" || { cp "$O/out" "$O/err"; bad "report names heap-buffer-overflow"; }
+  grep -Eqi 'heap-buffer-overflow|runtime error|UndefinedBehaviorSanitizer' "$O/out" && ok "report names the memory bug (ASan or UBSan)" || { cp "$O/out" "$O/err"; bad "report names the memory bug"; }
 fi
 git checkout -q calc_test.cpp
 

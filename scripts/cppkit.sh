@@ -210,7 +210,7 @@ qt_runtime_path() {
 
 changed_files() {
   { git diff HEAD --name-only 2>/dev/null || git diff --name-only; git ls-files --others --exclude-standard; } 2>/dev/null |
-    sort -u | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done
+    sort -u | while IFS= read -r f; do [ -f "$f" ] && echo "$f" 2>/dev/null; done
 }
 
 # ---------------------------------------------------------------------------
@@ -225,9 +225,9 @@ do_build() {
       dir="$(cmake_build_dir)"
       if [ ! -f "$dir/CMakeCache.txt" ]; then
         while IFS= read -r a; do args+=("$a"); done < <(cmake_configure_args)
-        apply_args_env "${args[@]}"
+        apply_args_env ${args[@]+"${args[@]}"}
         echo "+ cmake -S . -B $dir ${args[*]:-}"
-        cmake -S . -B "$dir" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "${args[@]}" || return $?
+        cmake -S . -B "$dir" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ${args[@]+"${args[@]}"} || return $?
       else
         cached_mingw_env "$dir"
       fi
@@ -377,7 +377,7 @@ cmd_sanitize() {
     echo "Using AddressSanitizer + UndefinedBehaviorSanitizer."
   fi
   while IFS= read -r a; do args+=("$a"); done < <(cmake_configure_args)
-  apply_args_env "${args[@]}"
+  apply_args_env ${args[@]+"${args[@]}"}
   if [ "$IS_WIN" = 1 ]; then
     # MSVC's ASan runtime DLL lives next to cl.exe; tests need it on PATH.
     local asan_dir
@@ -385,7 +385,7 @@ cmd_sanitize() {
     [ -n "$asan_dir" ] && export PATH="$asan_dir:$PATH"
   fi
   if [ ! -f "$dir/CMakeCache.txt" ]; then
-    cmake -S . -B "$dir" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "${args[@]}" >"$LOG" 2>&1 || { echo "✗ configure failed"; summarize "$LOG"; return 1; }
+    cmake -S . -B "$dir" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ${args[@]+"${args[@]}"} >"$LOG" 2>&1 || { echo "✗ configure failed"; summarize "$LOG"; return 1; }
   fi
   cmake --build "$dir" --parallel "$(jobs_n)" --config Debug >"$LOG" 2>&1 || { echo "✗ sanitizer build failed"; summarize "$LOG"; return 1; }
   echo "✓ built with sanitizers in $dir/"
