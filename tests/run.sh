@@ -3,6 +3,8 @@
 #   bash tests/run.sh            core tests (needs cmake + a C++ compiler)
 #   CPPKIT_TEST_QT=1             also build a Qt project with qmake (needs Qt)
 set -u
+# Some steps sleep 1s before editing a source file: macOS ships make 3.81, which
+# compares timestamps with 1-second resolution and would skip the rebuild.
 KIT="$(cd "$(dirname "$0")/.." && pwd)/scripts/cppkit.sh"
 T="$(mktemp -d)"; O="$(mktemp -d)"
 trap 'rm -rf "$T" "$O"' EXIT
@@ -46,11 +48,11 @@ check "syntax error -> block (exit 2)" "$(gate)" 2
 grep -q 'does not compile' "$O/err" && ok "block says it does not compile" || bad "block says it does not compile"
 grep -q 'calc.cpp' "$O/err" && ok "error summary points to calc.cpp" || bad "error summary points to calc.cpp"
 
-printf '#include "calc.h"\nint add(int a, int b) { return a - b; }\n' > calc.cpp
+sleep 1; printf '#include "calc.h"\nint add(int a, int b) { return a - b; }\n' > calc.cpp
 check "compiles but test fails -> block" "$(gate)" 2
 grep -q 'tests fail' "$O/err" && ok "block says tests fail" || bad "block says tests fail"
 
-printf '#include "calc.h"\nint add(int a, int b) { return b + a; }\n' > calc.cpp
+sleep 1; printf '#include "calc.h"\nint add(int a, int b) { return b + a; }\n' > calc.cpp
 check "fixed -> allow stop" "$(gate)" 0
 grep -q 'build OK, tests pass' "$O/out" && ok "success message" || bad "success message: $(cat "$O/out")"
 check "no new change -> allow without rebuilding" "$(gate)" 0
