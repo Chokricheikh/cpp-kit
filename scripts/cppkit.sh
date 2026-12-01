@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Chokricheikh
+# cpp-kit - https://github.com/Chokricheikh/cpp-kit
+#
 # cpp-kit: the C++ toolkit for Claude Code.
 #
 # Usage: cppkit.sh <command> [args]

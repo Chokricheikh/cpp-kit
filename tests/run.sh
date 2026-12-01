@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Chokricheikh
+# cpp-kit - https://github.com/Chokricheikh/cpp-kit
+#
 # End-to-end tests for scripts/cppkit.sh on a real throwaway CMake project.
 #   bash tests/run.sh            core tests (needs cmake + a C++ compiler)
 #   CPPKIT_TEST_QT=1             also build a Qt project with qmake (needs Qt)
