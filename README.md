@@ -128,6 +128,7 @@ You can also run the script yourself: `bash scripts/cppkit.sh detect | build | t
 - [perf-gate](https://github.com/Chokricheikh/perf-gate): blocks Claude when it makes your code slower, by benchmarking against the last commit (Google Benchmark, criterion, Go, pytest-benchmark, BenchmarkDotNet, vitest).
 - [token-doctor](https://github.com/Chokricheikh/token-doctor): find out where your Claude Code tokens go, by cause, and stop the waste (read guard, squeezed build/test output). 100% local.
 - [ai-cpp-kit](https://github.com/Chokricheikh/ai-cpp-kit): put a local LLM in your C++ app (tested llama.cpp engine, Qt/QML chat window, "AI really works" gate).
+- [llmtap](https://github.com/Chokricheikh/llmtap): native desktop app that shows, live, every request your AI agents send to the model (prompts, tools, tokens, cost).
 
 ## Contributing
 
